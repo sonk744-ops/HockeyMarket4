@@ -26,7 +26,7 @@ public class CartPage : BasePage
             var row = new Grid { ColumnDefinitions={new ColumnDefinition(GridLength.Star),new ColumnDefinition(GridLength.Auto),new ColumnDefinition(GridLength.Auto)}, ColumnSpacing=8 };
             row.Add(new VerticalStackLayout { Spacing=2, Children={
                 new Label { Text=item.ProductName, TextColor=Navy, FontAttributes=FontAttributes.Bold },
-                new Label { Text=$"Размер {item.Size} • {item.UnitPrice:0.00} €", FontSize=12, TextColor=Color.FromArgb("#718096") }
+                new Label { Text=$"Размер {item.Size} • {item.UnitPrice:N0} ₽", FontSize=12, TextColor=Color.FromArgb("#718096") }
             }},0,0);
             var qty = new HorizontalStackLayout { Spacing=5, VerticalOptions=LayoutOptions.Center, Children={
                 new Button { Text="−", WidthRequest=35, HeightRequest=35, Padding=0, BackgroundColor=Ice, TextColor=Blue },
@@ -36,10 +36,10 @@ public class CartPage : BasePage
             ((Button)qty.Children[0]).Clicked += async (_,_) => { await Db.UpdateCartQuantityAsync(item,-1); await LoadAsync(); };
             ((Button)qty.Children[2]).Clicked += async (_,_) => { await Db.UpdateCartQuantityAsync(item,1); await LoadAsync(); };
             row.Add(qty,1,0);
-            row.Add(new Label { Text=$"{item.Total:0.00} €", TextColor=Blue, FontAttributes=FontAttributes.Bold, VerticalTextAlignment=TextAlignment.Center },2,0);
+            row.Add(new Label { Text=$"{item.Total:N0} ₽", TextColor=Blue, FontAttributes=FontAttributes.Bold, VerticalTextAlignment=TextAlignment.Center },2,0);
             _items.Children.Add(Card(row));
         }
-        _total.Text = $"Итого: {cart.Sum(x=>x.Total):0.00} €";
+        _total.Text = $"Итого: {cart.Sum(x=>x.Total):N0} ₽";
         if (cart.Count == 0) _items.Children.Add(new Label { Text="Корзина пока пуста. Добавь товары из каталога.", TextColor=Color.FromArgb("#718096") });
     }
     private async Task CheckoutAsync()

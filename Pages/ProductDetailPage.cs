@@ -46,7 +46,7 @@ public class ProductDetailPage : BasePage
             new Label { Text = "HOCKEYMARKET  /  " + product.Category.ToUpperInvariant(), FontSize = 10, CharacterSpacing = 1.2, TextColor = Color.FromArgb("#2478D4"), FontAttributes = FontAttributes.Bold },
             Heading(product.Name, 28),
             new Label { Text = "Экипировка для уверенной игры на льду.", FontSize = 13, TextColor = Color.FromArgb("#718096") },
-            new Label { Text = product.DiscountApplied ? $"{product.EffectivePrice:0.00} €  (скидка 25%; обычная цена {product.Price:0.00} €)" : $"{product.Price:0.00} €", FontSize = 22, FontAttributes = FontAttributes.Bold, TextColor = product.DiscountApplied ? Color.FromArgb("#C53030") : Color.FromArgb("#2478D4") },
+            new Label { Text = product.DiscountApplied ? $"{product.EffectivePrice:N0} ₽  (скидка 25%; обычная цена {product.Price:N0} ₽)" : $"{product.Price:N0} ₽", FontSize = 22, FontAttributes = FontAttributes.Bold, TextColor = product.DiscountApplied ? Color.FromArgb("#C53030") : Color.FromArgb("#2478D4") },
             Card(new VerticalStackLayout { Spacing = 8, Children = {
                 new Label { Text = "Описание", FontAttributes = FontAttributes.Bold, FontSize = 17, TextColor = Color.FromArgb("#101D33") },
                 new Label { Text = product.Description, TextColor = Color.FromArgb("#526176"), LineBreakMode = LineBreakMode.WordWrap },

@@ -40,7 +40,7 @@ public class ProfilePage : BasePage
         foreach (var o in orders)
             _orders.Children.Add(Card(new VerticalStackLayout { Spacing=3, Children={
                 new Label { Text=$"Заказ №{o.Id} • {o.CreatedAt:dd.MM.yyyy HH:mm}", FontAttributes=FontAttributes.Bold, TextColor=Navy },
-                new Label { Text=$"{o.Total:0.00} € • {o.Status}", TextColor=Blue }
+                new Label { Text=$"{o.Total:N0} ₽ • {o.Status}", TextColor=Blue }
             }}));
     }
 }

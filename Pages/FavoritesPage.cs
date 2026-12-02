@@ -30,7 +30,7 @@ public class FavoritesPage : BasePage
             row.Add(new VerticalStackLayout { Spacing = 3, Children = {
                 new Label { Text = product.Name, FontAttributes = FontAttributes.Bold, TextColor = Navy, FontSize = 14 },
                 new Label { Text = product.Category, FontSize = 11, TextColor = Color.FromArgb("#718096") },
-                new Label { Text = product.DiscountApplied ? $"{product.EffectivePrice:0.00} €  ·  −25%" : $"{product.Price:0.00} €", TextColor = product.DiscountApplied ? Color.FromArgb("#C53030") : Blue, FontAttributes = FontAttributes.Bold }
+                new Label { Text = product.DiscountApplied ? $"{product.EffectivePrice:N0} ₽  ·  −25%" : $"{product.Price:N0} ₽", TextColor = product.DiscountApplied ? Color.FromArgb("#C53030") : Blue, FontAttributes = FontAttributes.Bold }
             }}, 1, 0);
             var remove = new Button { Text = "♥", WidthRequest = 42, HeightRequest = 42, BackgroundColor = Ice, TextColor = Blue, CornerRadius = 12 };
             remove.Clicked += async (_, _) => { await Db.ToggleFavoriteAsync(product.Id); await LoadAsync(); };

@@ -57,7 +57,7 @@ public class CatalogPage : BasePage
             var details = new VerticalStackLayout { Spacing = 5, VerticalOptions = LayoutOptions.Center, Children = {
                 new Label { Text = p.Category.ToUpperInvariant(), FontSize = 9, CharacterSpacing = 1.1, TextColor = Blue, FontAttributes = FontAttributes.Bold },
                 new Label { Text = p.Name, FontAttributes = FontAttributes.Bold, TextColor = Navy, FontSize = 14, LineBreakMode = LineBreakMode.WordWrap },
-                new Label { Text = p.DiscountApplied ? $"{p.EffectivePrice:0.00} €  ·  −25%" : $"{p.Price:0.00} €", FontSize = 17, TextColor = p.DiscountApplied ? Color.FromArgb("#C53030") : Blue, FontAttributes = FontAttributes.Bold },
+                new Label { Text = p.DiscountApplied ? $"{p.EffectivePrice:N0} ₽  ·  −25%" : $"{p.Price:N0} ₽", FontSize = 17, TextColor = p.DiscountApplied ? Color.FromArgb("#C53030") : Blue, FontAttributes = FontAttributes.Bold },
                 new Label { Text = p.Stock <= 0 ? "Нет в наличии" : p.Stock <= 3 ? $"Осталось мало · {p.Stock} шт." : $"В наличии · {p.Stock} шт.", FontSize = 11, TextColor = p.Stock <= 3 ? Colors.Red : Color.FromArgb("#218653"), FontAttributes = p.Stock <= 3 ? FontAttributes.Bold : FontAttributes.None }
             }};
             var fav = new Button { Text = await Db.IsFavoriteAsync(p.Id) ? "♥" : "♡", WidthRequest = 38, HeightRequest = 38, Padding = 0, CornerRadius = 13, BackgroundColor = Ice, TextColor = Blue, FontSize = 19, VerticalOptions = LayoutOptions.Start };

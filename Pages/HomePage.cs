@@ -70,7 +70,7 @@ public class HomePage : BasePage
         var details = new VerticalStackLayout { Spacing = 5, Padding = new Thickness(2, 8, 2, 2), Children = {
             new Label { Text = p.Category.ToUpperInvariant(), FontSize = 10, CharacterSpacing = 1.2, TextColor = Blue, FontAttributes = FontAttributes.Bold },
             new Label { Text = p.Name, FontAttributes = FontAttributes.Bold, TextColor = Navy, FontSize = 15, LineBreakMode = LineBreakMode.TailTruncation },
-            new Label { Text = p.DiscountApplied ? $"{p.EffectivePrice:0.00} €  ·  −25%" : $"{p.Price:0.00} €", TextColor = p.DiscountApplied ? Color.FromArgb("#C53030") : Blue, FontAttributes = FontAttributes.Bold, FontSize = 18 },
+            new Label { Text = p.DiscountApplied ? $"{p.EffectivePrice:N0} ₽  ·  −25%" : $"{p.Price:N0} ₽", TextColor = p.DiscountApplied ? Color.FromArgb("#C53030") : Blue, FontAttributes = FontAttributes.Bold, FontSize = 18 },
             new Label { Text = p.Stock > 0 ? "● В наличии" : "Нет в наличии", TextColor = p.Stock > 0 ? Color.FromArgb("#218653") : Colors.Red, FontSize = 11 }
         }};
         var layout = new VerticalStackLayout { Spacing = 2, Children = { imageFrame, details } };

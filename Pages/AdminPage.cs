@@ -29,7 +29,7 @@ public class AdminPage : BasePage
         {
             var info = new VerticalStackLayout { Spacing = 3, Children = {
                 new Label { Text = $"{p.Emoji}  {p.Name}", FontAttributes = FontAttributes.Bold, TextColor = Navy },
-                new Label { Text = $"{p.Category} • {p.Price:0.00} € • остаток: {p.Stock}", FontSize = 12, TextColor = Color.FromArgb("#718096") }
+                new Label { Text = $"{p.Category} • {p.Price:N0} ₽ • остаток: {p.Stock}", FontSize = 12, TextColor = Color.FromArgb("#718096") }
             }};
             var edit = new Button { Text = "Изменить", BackgroundColor = Ice, TextColor = Blue, CornerRadius = 10, FontSize = 12, Padding = new Thickness(10, 4) };
             edit.Clicked += async (_, _) => await EditProductAsync(p);

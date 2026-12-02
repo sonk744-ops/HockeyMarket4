@@ -25,6 +25,19 @@ public class DatabaseService
             await _db.CreateTableAsync<User>();
             if (await _db.Table<Product>().CountAsync() == 0)
                 await SeedAsync();
+            else
+            {
+                // Однократный перевод старых цен из евро-подобных значений в рубли.
+                var existingProducts = await _db.Table<Product>().ToListAsync();
+                if (existingProducts.Count > 0 && existingProducts.Max(p => p.Price) < 1000m)
+                {
+                    foreach (var product in existingProducts)
+                    {
+                        product.Price = Math.Round(product.Price * 100m, 0);
+                        await _db.UpdateAsync(product);
+                    }
+                }
+            }
         }
         finally { _initLock.Release(); }
     }
@@ -49,37 +62,37 @@ public class DatabaseService
     {
         var products = new List<Product>
         {
-            new() { Name="Игровой свитер Pro", Category="Форма", Description="Дышащий игровой свитер для тренировок и матчей. Удобная посадка и прочные швы.", Price=69.90m, Sizes="XS, S, M, L, XL", Stock=18, Emoji="🏒", IsFeatured=true },
-            new() { Name="Шлем защитный", Category="Защита", Description="Защитный хоккейный шлем с регулируемой посадкой.", Price=119.00m, Sizes="S, M, L", Stock=9, Emoji="🪖", IsFeatured=true },
-            new() { Name="Хоккейные перчатки", Category="Защита", Description="Перчатки с усиленной защитой пальцев и ладони.", Price=84.50m, Sizes="12, 13, 14", Stock=12, Emoji="🥅", IsFeatured=true },
-            new() { Name="Гетры хоккейные", Category="Форма", Description="Эластичные гетры для тренировок и игр.", Price=24.90m, Sizes="S, M, L", Stock=30, Emoji="🧦" },
-            new() { Name="Клюшка композитная", Category="Клюшки", Description="Лёгкая композитная клюшка для уверенного контроля шайбы.", Price=149.00m, Sizes="55, 60, 65 flex", Stock=7, Emoji="🏑", IsFeatured=true },
-            new() { Name="Коньки хоккейные", Category="Коньки", Description="Удобные коньки с надёжной фиксацией голеностопа.", Price=189.00m, Sizes="39, 40, 41, 42, 43", Stock=6, Emoji="⛸️" },
-            new() { Name="Нагрудник игрока", Category="Защита", Description="Защита корпуса с амортизирующими вставками.", Price=99.00m, Sizes="S, M, L, XL", Stock=10, Emoji="🛡️" },
-            new() { Name="Шорты хоккейные", Category="Форма", Description="Защитные хоккейные шорты с анатомической посадкой.", Price=109.00m, Sizes="S, M, L, XL", Stock=8, Emoji="🩳" },
-            new() { Name="Налокотники игрока", Category="Защита", Description="Защита локтевого сустава с мягкой внутренней подкладкой.", Price=54.90m, Sizes="S, M, L, XL", Stock=3, Emoji="🛡️" },
-            new() { Name="Щитки хоккейные", Category="Защита", Description="Щитки для защиты голени и колена во время игры.", Price=74.90m, Sizes="12, 13, 14, 15", Stock=14, Emoji="🛡️" },
-            new() { Name="Защита шеи", Category="Защита", Description="Лёгкая защита шеи с регулируемой застёжкой.", Price=19.90m, Sizes="S, M, L", Stock=2, Emoji="🛡️" },
-            new() { Name="Капа спортивная", Category="Аксессуары", Description="Защитная капа для тренировок и матчей.", Price=12.50m, Sizes="Универсальный", Stock=22, Emoji="😁" },
-            new() { Name="Сумка для экипировки", Category="Аксессуары", Description="Вместительная сумка с отделением для влажной экипировки.", Price=64.90m, Sizes="M, L", Stock=5, Emoji="🎒" },
-            new() { Name="Чехлы для лезвий", Category="Аксессуары", Description="Пара защитных чехлов для хранения и переноски коньков.", Price=14.90m, Sizes="S, M, L", Stock=3, Emoji="⛸️" },
-            new() { Name="Шайба тренировочная", Category="Аксессуары", Description="Стандартная шайба для тренировок на льду.", Price=3.90m, Sizes="Стандарт", Stock=40, Emoji="⚫" },
-            new() { Name="Мяч для сухих тренировок", Category="Аксессуары", Description="Тренировочный мяч для развития контроля клюшки.", Price=5.90m, Sizes="Стандарт", Stock=16, Emoji="🏒" },
-            new() { Name="Клюшка юниорская", Category="Клюшки", Description="Лёгкая клюшка для начинающих и юниорских игроков.", Price=79.90m, Sizes="40, 50 flex", Stock=9, Emoji="🏑" },
-            new() { Name="Клюшка вратарская", Category="Клюшки", Description="Вратарская клюшка с усиленной лопаткой.", Price=129.00m, Sizes="Senior, Junior", Stock=4, Emoji="🏑" },
-            new() { Name="Коньки юниорские", Category="Коньки", Description="Коньки для юных игроков с поддержкой голеностопа.", Price=119.00m, Sizes="33, 34, 35, 36, 37", Stock=6, Emoji="⛸️" },
-            new() { Name="Коньки вратарские", Category="Коньки", Description="Вратарские коньки с усиленной боковой защитой.", Price=239.00m, Sizes="39, 40, 41, 42, 43", Stock=2, Emoji="⛸️" },
-            new() { Name="Шлем с визором", Category="Защита", Description="Шлем с прозрачным визором для дополнительной защиты лица.", Price=159.00m, Sizes="S, M, L", Stock=5, Emoji="🪖" },
-            new() { Name="Маска вратаря", Category="Защита", Description="Вратарская маска с защитной решёткой.", Price=189.00m, Sizes="Senior, Junior", Stock=4, Emoji="🥅" },
-            new() { Name="Нагрудник вратаря", Category="Защита", Description="Усиленная защита корпуса вратаря.", Price=219.00m, Sizes="S, M, L, XL", Stock=3, Emoji="🛡️" },
-            new() { Name="Блокер вратаря", Category="Защита", Description="Вратарский блокер с жёсткой отражающей поверхностью.", Price=99.00m, Sizes="Senior, Junior", Stock=7, Emoji="🥅" },
-            new() { Name="Ловушка вратаря", Category="Защита", Description="Ловушка для надёжного приёма шайбы.", Price=109.00m, Sizes="Senior, Junior", Stock=6, Emoji="🥅" },
-            new() { Name="Термобельё хоккейное", Category="Форма", Description="Базовый слой для комфорта во время интенсивных нагрузок.", Price=39.90m, Sizes="S, M, L, XL", Stock=13, Emoji="👕" },
-            new() { Name="Тренировочная футболка", Category="Форма", Description="Лёгкая футболка для разминки и занятий вне льда.", Price=29.90m, Sizes="S, M, L, XL", Stock=18, Emoji="👕" },
-            new() { Name="Носки спортивные", Category="Форма", Description="Усиленные спортивные носки для длительных тренировок.", Price=9.90m, Sizes="S, M, L", Stock=25, Emoji="🧦" },
-            new() { Name="Подтяжки для гамаш", Category="Аксессуары", Description="Регулируемые подтяжки для надёжной фиксации гамаш.", Price=11.90m, Sizes="Универсальный", Stock=11, Emoji="➰" },
-            new() { Name="Лента для клюшки", Category="Аксессуары", Description="Износостойкая лента для обмотки крюка клюшки.", Price=7.50m, Sizes="Универсальный", Stock=20, Emoji="🏒" },
-            new() { Name="Воск для клюшки", Category="Аксессуары", Description="Воск для улучшения сцепления ленты с шайбой.", Price=6.90m, Sizes="Стандарт", Stock=12, Emoji="🧊" }
+            new() { Name="Игровой свитер Pro", Category="Форма", Description="Дышащий игровой свитер для тренировок и матчей. Удобная посадка и прочные швы.", Price=6990m, Sizes="XS, S, M, L, XL", Stock=18, Emoji="🏒", IsFeatured=true },
+            new() { Name="Шлем защитный", Category="Защита", Description="Защитный хоккейный шлем с регулируемой посадкой.", Price=11900m, Sizes="S, M, L", Stock=9, Emoji="🪖", IsFeatured=true },
+            new() { Name="Хоккейные перчатки", Category="Защита", Description="Перчатки с усиленной защитой пальцев и ладони.", Price=8450m, Sizes="12, 13, 14", Stock=12, Emoji="🥅", IsFeatured=true },
+            new() { Name="Гетры хоккейные", Category="Форма", Description="Эластичные гетры для тренировок и игр.", Price=2490m, Sizes="S, M, L", Stock=30, Emoji="🧦" },
+            new() { Name="Клюшка композитная", Category="Клюшки", Description="Лёгкая композитная клюшка для уверенного контроля шайбы.", Price=14900m, Sizes="55, 60, 65 flex", Stock=7, Emoji="🏑", IsFeatured=true },
+            new() { Name="Коньки хоккейные", Category="Коньки", Description="Удобные коньки с надёжной фиксацией голеностопа.", Price=18900m, Sizes="39, 40, 41, 42, 43", Stock=6, Emoji="⛸️" },
+            new() { Name="Нагрудник игрока", Category="Защита", Description="Защита корпуса с амортизирующими вставками.", Price=9900m, Sizes="S, M, L, XL", Stock=10, Emoji="🛡️" },
+            new() { Name="Шорты хоккейные", Category="Форма", Description="Защитные хоккейные шорты с анатомической посадкой.", Price=10900m, Sizes="S, M, L, XL", Stock=8, Emoji="🩳" },
+            new() { Name="Налокотники игрока", Category="Защита", Description="Защита локтевого сустава с мягкой внутренней подкладкой.", Price=5490m, Sizes="S, M, L, XL", Stock=3, Emoji="🛡️" },
+            new() { Name="Щитки хоккейные", Category="Защита", Description="Щитки для защиты голени и колена во время игры.", Price=7490m, Sizes="12, 13, 14, 15", Stock=14, Emoji="🛡️" },
+            new() { Name="Защита шеи", Category="Защита", Description="Лёгкая защита шеи с регулируемой застёжкой.", Price=1990m, Sizes="S, M, L", Stock=2, Emoji="🛡️" },
+            new() { Name="Капа спортивная", Category="Аксессуары", Description="Защитная капа для тренировок и матчей.", Price=1250m, Sizes="Универсальный", Stock=22, Emoji="😁" },
+            new() { Name="Сумка для экипировки", Category="Аксессуары", Description="Вместительная сумка с отделением для влажной экипировки.", Price=6490m, Sizes="M, L", Stock=5, Emoji="🎒" },
+            new() { Name="Чехлы для лезвий", Category="Аксессуары", Description="Пара защитных чехлов для хранения и переноски коньков.", Price=1490m, Sizes="S, M, L", Stock=3, Emoji="⛸️" },
+            new() { Name="Шайба тренировочная", Category="Аксессуары", Description="Стандартная шайба для тренировок на льду.", Price=390m, Sizes="Стандарт", Stock=40, Emoji="⚫" },
+            new() { Name="Мяч для сухих тренировок", Category="Аксессуары", Description="Тренировочный мяч для развития контроля клюшки.", Price=590m, Sizes="Стандарт", Stock=16, Emoji="🏒" },
+            new() { Name="Клюшка юниорская", Category="Клюшки", Description="Лёгкая клюшка для начинающих и юниорских игроков.", Price=7990m, Sizes="40, 50 flex", Stock=9, Emoji="🏑" },
+            new() { Name="Клюшка вратарская", Category="Клюшки", Description="Вратарская клюшка с усиленной лопаткой.", Price=12900m, Sizes="Senior, Junior", Stock=4, Emoji="🏑" },
+            new() { Name="Коньки юниорские", Category="Коньки", Description="Коньки для юных игроков с поддержкой голеностопа.", Price=11900m, Sizes="33, 34, 35, 36, 37", Stock=6, Emoji="⛸️" },
+            new() { Name="Коньки вратарские", Category="Коньки", Description="Вратарские коньки с усиленной боковой защитой.", Price=23900m, Sizes="39, 40, 41, 42, 43", Stock=2, Emoji="⛸️" },
+            new() { Name="Шлем с визором", Category="Защита", Description="Шлем с прозрачным визором для дополнительной защиты лица.", Price=15900m, Sizes="S, M, L", Stock=5, Emoji="🪖" },
+            new() { Name="Маска вратаря", Category="Защита", Description="Вратарская маска с защитной решёткой.", Price=18900m, Sizes="Senior, Junior", Stock=4, Emoji="🥅" },
+            new() { Name="Нагрудник вратаря", Category="Защита", Description="Усиленная защита корпуса вратаря.", Price=21900m, Sizes="S, M, L, XL", Stock=3, Emoji="🛡️" },
+            new() { Name="Блокер вратаря", Category="Защита", Description="Вратарский блокер с жёсткой отражающей поверхностью.", Price=9900m, Sizes="Senior, Junior", Stock=7, Emoji="🥅" },
+            new() { Name="Ловушка вратаря", Category="Защита", Description="Ловушка для надёжного приёма шайбы.", Price=10900m, Sizes="Senior, Junior", Stock=6, Emoji="🥅" },
+            new() { Name="Термобельё хоккейное", Category="Форма", Description="Базовый слой для комфорта во время интенсивных нагрузок.", Price=3990m, Sizes="S, M, L, XL", Stock=13, Emoji="👕" },
+            new() { Name="Тренировочная футболка", Category="Форма", Description="Лёгкая футболка для разминки и занятий вне льда.", Price=2990m, Sizes="S, M, L, XL", Stock=18, Emoji="👕" },
+            new() { Name="Носки спортивные", Category="Форма", Description="Усиленные спортивные носки для длительных тренировок.", Price=990m, Sizes="S, M, L", Stock=25, Emoji="🧦" },
+            new() { Name="Подтяжки для гамаш", Category="Аксессуары", Description="Регулируемые подтяжки для надёжной фиксации гамаш.", Price=1190m, Sizes="Универсальный", Stock=11, Emoji="➰" },
+            new() { Name="Лента для клюшки", Category="Аксессуары", Description="Износостойкая лента для обмотки крюка клюшки.", Price=750m, Sizes="Универсальный", Stock=20, Emoji="🏒" },
+            new() { Name="Воск для клюшки", Category="Аксессуары", Description="Воск для улучшения сцепления ленты с шайбой.", Price=690m, Sizes="Стандарт", Stock=12, Emoji="🧊" }
         };
         await _db!.InsertAllAsync(products);
     }

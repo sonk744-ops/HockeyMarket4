@@ -12,6 +12,7 @@ public static class MauiProgram
         builder.UseMauiApp<App>();
         builder.Services.AddSingleton<DatabaseService>();
         builder.Services.AddSingleton<AppShell>();
+        builder.Services.AddTransient<AuthPage>();
         builder.Services.AddTransient<HomePage>();
         builder.Services.AddTransient<CatalogPage>();
         builder.Services.AddTransient<FavoritesPage>();
