@@ -53,3 +53,8 @@
 - [Eishockeyschläger des KEC (Trainingszentrum).jpg](https://commons.wikimedia.org/wiki/File:Eishockeyschl%C3%A4ger_des_KEC_(Trainingszentrum).jpg)
 - [Evanston Hockey equipment (29761978095).jpg](https://commons.wikimedia.org/wiki/File:Evanston_Hockey_equipment_(29761978095).jpg)
 - [Chicago Blackhawks – Stanley Cup champions 2010 (4759002706).jpg](https://commons.wikimedia.org/wiki/File:Chicago_Blackhawks_-_Stanley_cup_champions_2010_(4759002706).jpg)
+
+
+## Исправление значка приложения Android
+
+В `Platforms/Android/MainActivity.cs` явно объявлен intent-фильтр `MAIN` + `LAUNCHER`, а в проект добавлены иконки `Resources/AppIcon/appicon.svg` и `appiconfg.svg`. После новой успешной сборки установи новый APK. Установленный ранее APK не обновится сам.
